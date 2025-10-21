@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input{
+            width: 250px;
+            height: 30px;
+            border-radius: 50px;
+            color: green;
+            padding: 4px 15px 0;
+            font-size: larger;
+            border: 4px double green;
+        }
+        div{
+            width: 400px;
+            height: 200px;
+            margin: auto;
+            text-align: center;
+            border: 3px double red;
+            border-radius: 30px;
+            padding: 40px 0;
+            background-color: antiquewhite;
+            animation: reverse;
+        }
+        button{
+            width: 100px;
+            height: 30px;
+            border-radius: 10px;
+            padding: 4px 15px 0;
+            background-color: rgb(249, 72, 101);
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Guess a number from 0-9 </h2>
+        <input type="text"id="inputTag" min="0" max="9">
+        <button onclick="guess()">Guess</button>
+        <h1 id="display"></h1>
+    </div>
+</body>
+</html>
+<script>
+    function guess() {
+        const inputTag = document.getElementById('inputTag').value
+        const computerGuess = Math.floor(Math.random() *10);
+
+        const display = document.getElementById('display')
+
+        if (inputTag === "") {
+            display.textContent = 'please enter a number!'
+
+        }
+        if (parseInt(inputTag) === computerGuess) {
+           display.textContent = `Corect... you guess Right✅ the computer guessed ${computerGuess}`;
+           display.style.color = 'green'
+        } else {
+            display.textContent = ` wrong guess❌ the computer guessed ${computerGuess}`
+            display.style.color = 'red'
+        }
+        
+
+
+        
+    }
+
+</script>
